@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-Hant" data-type="software" data-radius="soft">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>github大小事｜開源專案索引</title>
+  <meta name="description" content="給想找趁手工具的開發者和科技愛好者，快速看懂熱門開源專案能解決什麼。">
+  <meta property="og:title" content="github大小事｜開源專案索引">
+  <meta property="og:description" content="給想找趁手工具的開發者和科技愛好者，快速看懂熱門開源專案能解決什麼。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta name="theme-color" content="#101D26">
+  <meta name="color-scheme" content="dark">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%23172832%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23A5D6CF%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m23%2023-10%209%2010%209m18-18%2010%209-10%209m-5-26-8%2034%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+  <style>
+    :root {
+      /* Primitives: one cool neutral palette and one restrained teal accent. */
+      --slate-950: #101D26;
+      --slate-900: #172832;
+      --slate-800: #243D49;
+      --slate-700: #304E5B;
+      --slate-500: #607E8A;
+      --slate-300: #ACBDC7;
+      --slate-200: #C5D2D9;
+      --slate-50: #EFF5F7;
+      --teal-200: #A5D6CF;
+      --teal-100: #C0E5DF;
+      --teal-950: #16342F;
+      --space-1: .25rem;
+      --space-2: .5rem;
+      --space-3: .75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --text-small: .875rem;
+      --text-base: 1rem;
+      --text-card: 1.375rem;
+      --text-subtitle: 1.25rem;
+      --text-brand: 2rem;
+      --radius-sm: .75rem;
+      --radius-lg: 1.25rem;
+      --radius-pill: 999px;
+      --shadow-soft: 0 8px 24px rgb(3 12 18 / .18);
+      --duration-fast: 160ms;
+      --ease-out: cubic-bezier(.2, .8, .2, 1);
+      /* Semantic aliases. */
+      --color-background: var(--slate-950);
+      --color-surface: var(--slate-900);
+      --color-text: var(--slate-50);
+      --color-body: var(--slate-200);
+      --color-muted: var(--slate-300);
+      --color-accent: var(--teal-200);
+      --color-accent-hover: var(--teal-100);
+      --color-on-accent: var(--teal-950);
+      --color-control: var(--slate-800);
+      --color-control-hover: var(--slate-700);
+      --color-divider: var(--slate-700);
+      --color-outline: var(--slate-500);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif;
+      /* Component aliases. */
+      --card-background: var(--color-surface);
+      --card-radius: var(--radius-lg);
+      --card-padding: var(--space-6);
+      --card-shadow: var(--shadow-soft);
+      --button-radius: var(--radius-sm);
+      --button-background: var(--color-control);
+      --button-background-hover: var(--color-control-hover);
+      --page-gutter: var(--space-4);
+    }
+    * { box-sizing: border-box; }
+    html { color-scheme: dark; background: var(--color-background); }
+    body {
+      margin: 0;
+      color: var(--color-text);
+      font-family: var(--font-sans);
+      font-size: var(--text-base);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    button { cursor: pointer; }
+    ::selection { background: var(--color-accent); color: var(--color-on-accent); }
+    :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .wrap {
+      width: min(calc(100% - var(--page-gutter) * 2), 46rem);
+      margin-inline: auto;
+    }
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: var(--space-4);
+      z-index: 1;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--button-radius);
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; }
+    .hero {
+      padding-block: calc(var(--space-8) + env(safe-area-inset-top)) var(--space-8);
+      text-align: center;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto var(--space-3);
+      border-radius: var(--radius-sm);
+      color: var(--color-accent);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-soft);
+    }
+    .brand-mark svg { width: 28px; height: 28px; }
+    h1 { font-size: var(--text-brand); font-weight: 700; letter-spacing: -.035em; line-height: 1.5; }
+    .subtitle { margin-top: var(--space-1); font-size: var(--text-subtitle); font-weight: 500; letter-spacing: .08em; }
+    .tagline { max-width: 32rem; margin: var(--space-3) auto var(--space-6); color: var(--color-body); text-wrap: pretty; }
+    .tagline span { display: inline-block; max-width: 100%; }
+    .icon { width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .button, .reel-link, .chip {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 48px;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--button-radius);
+      font-size: var(--text-base);
+      font-weight: 500;
+      line-height: 1.5;
+      transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+    }
+    .button--primary { width: 100%; max-width: 21rem; background: var(--color-accent); color: var(--color-on-accent); }
+    .button--primary .icon { width: 20px; height: 20px; flex-basis: 20px; }
+    .button--secondary { flex: 1 1 0; padding-inline: var(--space-2); background: var(--button-background); }
+    .filters {
+      max-width: 21rem;
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-2);
+      padding-block: var(--space-2) var(--space-6);
+    }
+    .chip { min-height: 44px; border: 1px solid var(--color-outline); border-radius: var(--radius-pill); padding: var(--space-2) var(--space-4); background: transparent; color: var(--color-body); }
+    .chip[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent); font-weight: 700; }
+    .chip:disabled { cursor: default; }
+    .cards { display: grid; gap: var(--space-4); }
+    .card { padding: var(--card-padding); border-radius: var(--card-radius); background: var(--card-background); box-shadow: var(--card-shadow); overflow-wrap: anywhere; }
+    .card-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-3); margin-bottom: var(--space-3); }
+    .project { color: var(--color-accent); font-size: var(--text-base); font-weight: 500; }
+    time { color: var(--color-muted); font-size: var(--text-small); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    h2 { font-size: var(--text-card); font-weight: 700; line-height: 1.55; letter-spacing: -.015em; text-wrap: balance; }
+    .solves { margin-top: var(--space-3); color: var(--color-body); line-height: 1.75; }
+    .card-actions { margin-top: var(--space-6); }
+    .official-links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+    .reel-link { justify-content: flex-start; gap: var(--space-2); padding-inline: 0; color: var(--color-accent); text-underline-offset: .3em; }
+    .reel-link .icon { order: -1; }
+    .unit { white-space: nowrap; }
+    .caveat { margin-top: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--color-divider); color: var(--color-muted); font-size: var(--text-small); line-height: 1.75; }
+    footer { padding-block: var(--space-8) calc(var(--space-8) + env(safe-area-inset-bottom)); color: var(--color-muted); font-size: var(--text-small); text-align: center; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    @media (hover: hover) {
+      .button:hover { transform: translateY(-1px); }
+      .button--primary:hover { background: var(--color-accent-hover); }
+      .button--secondary:hover { background: var(--button-background-hover); }
+      .chip:not([aria-pressed="true"]):hover { background: var(--color-control); color: var(--color-text); }
+      .chip[aria-pressed="true"]:hover { background: var(--color-accent-hover); }
+      .reel-link:hover { color: var(--color-accent-hover); text-decoration: underline; }
+    }
+    .button:active, .chip:active { transform: translateY(1px); }
+    .reel-link:active { color: var(--color-accent-hover); text-decoration: underline; }
+    @media (min-width: 640px) {
+      :root { --page-gutter: var(--space-6); --card-padding: var(--space-8); --text-card: 1.5rem; --text-brand: 2.25rem; }
+      .hero { padding-top: calc(var(--space-12) + env(safe-area-inset-top)); }
+      .filters { max-width: none; }
+      .cards { gap: var(--space-6); }
+      .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+      .official-links { flex: 1 1 auto; }
+      .button--secondary { flex: 0 1 auto; min-width: 128px; padding-inline: var(--space-4); }
+      .reel-link { margin-left: auto; }
+      .caveat { margin-top: var(--space-6); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .button, .chip { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Software directory: compact centered header, one card family, no external assets. -->
+  <a class="skip-link" href="#projects">跳至專案索引</a>
+  <header class="hero wrap">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m10 10-6 6 6 6m12-12 6 6-6 6M19 6l-6 20"/></svg>
+    </div>
+    <h1>github大小事</h1>
+    <p class="subtitle">開源專案索引</p>
+    <p class="tagline"><span>給想找趁手工具的開發者和科技愛好者，</span><wbr><span>快速看懂熱門開源專案能解決什麼。</span></p>
+    <a class="button button--primary" href="https://www.instagram.com/techweeklystars/" target="_blank" rel="noopener noreferrer">追蹤 IG @techweeklystars<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+  </header>
+  <main class="wrap" id="projects" tabindex="-1">
+    <div class="filters" role="group" aria-label="依專案分類篩選">
+        <button class="chip" type="button" data-filter="全部" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-filter="AI 工具" aria-pressed="false">AI 工具</button>
+        <button class="chip" type="button" data-filter="生產力" aria-pressed="false">生產力</button>
+        <button class="chip" type="button" data-filter="開發環境" aria-pressed="false">開發環境</button>
+        <button class="chip" type="button" data-filter="設計與影音" aria-pressed="false">設計與影音</button>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="filter-status"></p>
+    <div class="cards">
+      <article class="card" data-tags="AI 工具|設計與影音" aria-labelledby="title-1">
+        <div class="card-meta">
+          <p class="project">Forma</p>
+          <time datetime="2026-12-07">2026-12-07</time>
+        </div>
+        <h2 id="title-1">叫 AI 建 3D 模型，不用先裝 1GB 的 Blender</h2>
+        <p class="solves">叫 AI 助理用短指令建 3D 模型，可匯出 STL、3MF、GLB、OBJ，不用先裝約 1GB 的 Blender。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/wrong-nebula/forma" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Forma">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="button button--secondary" href="https://www.npmjs.com/package/forma-3d" target="_blank" rel="noopener noreferrer" aria-label="npm · Forma">npm<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgpVhRVt0lp/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · Forma">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">工具本身免費，AI 助理額度要自己出；它不是 Blender 替代品，不能讀寫 .blend。</p>
+      </article>
+
+      <article class="card" data-tags="AI 工具|設計與影音" aria-labelledby="title-2">
+        <div class="card-meta">
+          <p class="project">Unlimited-SVG（百度）</p>
+          <time datetime="2026-12-06">2026-12-06</time>
+        </div>
+        <h2 id="title-2">圖片轉成向量檔，放大不糊，先別付月費</h2>
+        <p class="solves">把圖表、示意圖或帶文字的圖重畫成可以單獨修改的向量檔（SVG），放大不糊。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/baidu/Unlimited-SVG" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Unlimited-SVG（百度）">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="button button--secondary" href="https://huggingface.co/spaces/baidu/Unlimited-SVG" target="_blank" rel="noopener noreferrer" aria-label="線上試用 · Unlimited-SVG（百度）">線上試用<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgmwDWEyr1B/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · Unlimited-SVG（百度）">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">最適合圖表和示意圖，插畫可能偏離原圖；網頁示範每天額度有限。</p>
+      </article>
+
+      <article class="card" data-tags="AI 工具|生產力" aria-labelledby="title-3">
+        <div class="card-meta">
+          <p class="project">last30days-skill</p>
+          <time datetime="2026-12-02">2026-12-02</time>
+        </div>
+        <h2 id="title-3">Reddit、X 近 30 天，一頁看完</h2>
+        <p class="solves">打一行字，同時搜 Reddit、X、YouTube 等來源近 30 天的真人討論，整理成一頁重點。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener noreferrer" aria-label="GitHub · last30days-skill">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgcdV4cJ3a-/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · last30days-skill">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">要裝進 Claude Code、Codex 等 AI 助手使用，現有方案費照付；X 要自備 API token。</p>
+      </article>
+
+      <article class="card" data-tags="AI 工具|生產力" aria-labelledby="title-4">
+        <div class="card-meta">
+          <p class="project">claude-trading-skills</p>
+          <time datetime="2026-12-01">2026-12-01</time>
+        </div>
+        <h2 id="title-4">每天 15 分鐘看盤，交易前先算部位</h2>
+        <p class="solves">把每天 15 分鐘的盤勢檢查、交易前的部位計算和平倉後的檢討，做成固定流程（Claude 技能）。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/tradermonty/claude-trading-skills" target="_blank" rel="noopener noreferrer" aria-label="GitHub · claude-trading-skills">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="button button--secondary" href="https://tradermonty.github.io/claude-trading-skills/" target="_blank" rel="noopener noreferrer" aria-label="文件網站 · claude-trading-skills">文件網站<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgZ4RFXvl0Q/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · claude-trading-skills">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">僅供教育用途、不是投資建議，不幫你下單；範例以美股為主。</p>
+      </article>
+
+      <article class="card" data-tags="AI 工具|開發環境" aria-labelledby="title-5">
+        <div class="card-meta">
+          <p class="project">Open Code Review（阿里巴巴）</p>
+          <time datetime="2026-11-30">2026-11-30</time>
+        </div>
+        <h2 id="title-5">審 code：5分38秒變1分6秒</h2>
+        <p class="solves">阿里內部用來審 code 的 AI 工具；官方自測，同一個 Claude 模型審 code 平均從 5 分 38 秒縮到 1 分 6 秒。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/alibaba/open-code-review" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Open Code Review（阿里巴巴）">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="button button--secondary" href="https://open-codereview.ai" target="_blank" rel="noopener noreferrer" aria-label="官網 · Open Code Review（阿里巴巴）">官網<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgXTakgyDN6/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · Open Code Review（阿里巴巴）">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">數字是官方自測；官方也承認抓到的真問題比 Claude Code 少，模型費用要自己付。</p>
+      </article>
+
+      <article class="card" data-tags="開發環境" aria-labelledby="title-6">
+        <div class="card-meta">
+          <p class="project">unkernel</p>
+          <time datetime="2026-11-29">2026-11-29</time>
+        </div>
+        <h2 id="title-6">開個網頁分頁，就有一台 Linux</h2>
+        <p class="solves">打開一個網頁分頁就能開機進到 Debian 13，免費、不用帳號、不用安裝，適合練 Linux 指令。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/pithings/unkernel" target="_blank" rel="noopener noreferrer" aria-label="GitHub · unkernel">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="button button--secondary" href="https://unkernel.dev/" target="_blank" rel="noopener noreferrer" aria-label="官網 · unkernel">官網<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgUucqhMK7X/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · unkernel">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">只跑 arm64 的 Linux 程式；檔案存在瀏覽器裡，清掉網站資料就沒了。</p>
+      </article>
+
+      <article class="card" data-tags="開發環境" aria-labelledby="title-7">
+        <div class="card-meta">
+          <p class="project">Kiri</p>
+          <time datetime="2026-11-23">2026-11-23</time>
+        </div>
+        <h2 id="title-7">Docker 開容器，不用再等</h2>
+        <p class="solves">用 Rust 寫的 Docker Desktop 開源替代品，原本的 docker CLI 和 Compose 切一次 context 就能照用。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/libracoder/kiri" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Kiri">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="button button--secondary" href="https://runkiri.com/releases/" target="_blank" rel="noopener noreferrer" aria-label="下載 · Kiri">下載<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgFETv_ymXW/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · Kiri">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">速度數字是官方自測；11/19 公告過 7 個安全問題，0.2.2 已修，請裝 0.2.2 以上。</p>
+      </article>
+
+      <article class="card" data-tags="生產力" aria-labelledby="title-8">
+        <div class="card-meta">
+          <p class="project">PhoneBox</p>
+          <time datetime="2026-11-23">2026-11-23</time>
+        </div>
+        <h2 id="title-8">抽屜裡的舊手機先別丟，變成桌上控制面板</h2>
+        <p class="solves">把閒置的 Android 手機接上電腦，變成顯示時鐘、溫度，還能一鍵靜音麥克風、切 OBS 場景的桌上觸控面板。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener noreferrer" aria-label="GitHub · PhoneBox">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="button button--secondary" href="https://ersinkoc.github.io/phonebox/" target="_blank" rel="noopener noreferrer" aria-label="線上示範 · PhoneBox">線上示範<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgFELVkOzr7/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · PhoneBox">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">只支援 Android 5.0 以上、沒有 iPhone 版；Windows 版未簽章，可能跳警告。</p>
+      </article>
+
+      <article class="card" data-tags="生產力" aria-labelledby="title-9">
+        <div class="card-meta">
+          <p class="project">AFFiNE</p>
+          <time datetime="2026-11-23">2026-11-23</time>
+        </div>
+        <h2 id="title-9">先別付 Notion，這個開源 App 全包</h2>
+        <p class="solves">筆記、白板、表格放在同一張畫布；本機版免費、不用帳號，資料存在自己的電腦。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/toeverything/AFFiNE" target="_blank" rel="noopener noreferrer" aria-label="GitHub · AFFiNE">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="button button--secondary" href="https://affine.pro/download" target="_blank" rel="noopener noreferrer" aria-label="官網下載 · AFFiNE">官網下載<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgFECeiN9Cn/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · AFFiNE">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">$0 指本機版與雲端免費版；AFFiNE AI 要另外付費。</p>
+      </article>
+
+      <article class="card" data-tags="生產力" aria-labelledby="title-10">
+        <div class="card-meta">
+          <p class="project">Hex（Anomaly）</p>
+          <time datetime="2026-11-22">2026-11-22</time>
+        </div>
+        <h2 id="title-10">講話就能打字，不用再付月費</h2>
+        <p class="solves">按住鍵講話、放開，字就出現在你正在打字的地方；開源的語音聽寫，桌面版和 iPhone 都能免費用。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/anomalyco/hex" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Hex（Anomaly）">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="button button--secondary" href="https://anoma.ly/hex/" target="_blank" rel="noopener noreferrer" aria-label="官網 · Hex（Anomaly）">官網<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgC8o-VhS1N/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · Hex（Anomaly）">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">桌面版中文目前輸出簡體字；選配的 AI 改寫會把文字送到你選的 AI 服務。</p>
+      </article>
+
+      <article class="card" data-tags="AI 工具|設計與影音" aria-labelledby="title-11">
+        <div class="card-meta">
+          <p class="project">ffmpeg-skill</p>
+          <time datetime="2026-11-22">2026-11-22</time>
+        </div>
+        <h2 id="title-11">CapCut 一格格拉的事，一句話交給 AI</h2>
+        <p class="solves">一句話請你的 AI 寫程式工具剪掉停頓、加上字幕、橫式轉直式，再輸出多個平台的規格。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/kajisho5/ffmpeg-skill" target="_blank" rel="noopener noreferrer" aria-label="GitHub · ffmpeg-skill">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgC8d1qs7Dc/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · ffmpeg-skill">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">工具免費，Claude Code、Cursor、Codex 的方案費自付；需要 FFmpeg 6.1+、Python 3.10+。</p>
+      </article>
+
+      <article class="card" data-tags="生產力" aria-labelledby="title-12">
+        <div class="card-meta">
+          <p class="project">Sure</p>
+          <time datetime="2026-11-22">2026-11-22</time>
+        </div>
+        <h2 id="title-12">近百萬美元做的理財 App 免費自架</h2>
+        <p class="solves">收入、支出、淨資產一頁看完，還能直接問 AI「這三個月存了多少」；社群維護的開源理財 App。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/we-promise/sure" target="_blank" rel="noopener noreferrer" aria-label="GitHub · Sure">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgC8K-gtrfb/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · Sure">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">要自己用 Docker 架設；AI 助理要自備 OpenAI 金鑰，會產生費用。</p>
+      </article>
+
+      <article class="card" data-tags="AI 工具|開發環境" aria-labelledby="title-13">
+        <div class="card-meta">
+          <p class="project">Inkling 2 Mini（Thinking Machines）</p>
+          <time datetime="2026-11-22">2026-11-22</time>
+        </div>
+        <h2 id="title-13">飛機上沒網路，AI 照樣幫你寫程式</h2>
+        <p class="solves">開源 AI 模型，下載到自己電腦就能用，關掉網路照樣跑，沒有月費、不限次數。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener noreferrer" aria-label="官方介紹 · Inkling 2 Mini（Thinking Machines）">官方介紹<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <a class="button button--secondary" href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener noreferrer" aria-label="Hugging Face · Inkling 2 Mini（Thinking Machines）">Hugging Face<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgC7lF2OtBP/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · Inkling 2 Mini（Thinking Machines）">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">$0 是軟體費；記憶體最低約 <span class="unit">9 GB</span>、官方建議 <span class="unit">32 GB</span> 以上，也不是 Claude／ChatGPT 等級。</p>
+      </article>
+
+      <article class="card" data-tags="生產力" aria-labelledby="title-14">
+        <div class="card-meta">
+          <p class="project">SignuDoc</p>
+          <time datetime="2026-11-22">2026-11-22</time>
+        </div>
+        <h2 id="title-14">線上簽合約 $0 開源免費版，不按人頭收費</h2>
+        <p class="solves">自己架一個簽約網站：上傳 PDF、寄出連結，對方不用註冊，手機簽完自動寄回加了防竄改封印的 PDF。</p>
+        <div class="card-actions">
+          <div class="official-links">
+            <a class="button button--secondary" href="https://github.com/NYLLON-SOFTWARE/SignuDoc" target="_blank" rel="noopener noreferrer" aria-label="GitHub · SignuDoc">GitHub<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          </div>
+          <a class="reel-link" href="https://www.instagram.com/techweeklystars/reel/DgC7Qc7BL8Q/" target="_blank" rel="noopener noreferrer" aria-label="看 IG 影片 · SignuDoc">看 IG 影片<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4Z"/></svg></a>
+        </div>
+        <p class="caveat">$0 只限免費方案；需要 Vercel、GitHub 帳號，沒有企業合規認證，重要合約請先問律師。</p>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap">本頁連結為各專案官方來源；影片內容以 IG／YouTube 為準。</footer>
+  <script>
+    const filters = document.querySelector('.filters');
+    const cards = [...document.querySelectorAll('.card')];
+    filters.addEventListener('click', (event) => {
+      const chip = event.target.closest('button[data-filter]');
+      if (!chip) return;
+      const selected = chip.dataset.filter;
+      filters.querySelectorAll('button').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button === chip));
+      });
+      cards.forEach((card) => {
+        card.hidden = selected !== '全部' && !card.dataset.tags.split('|').includes(selected);
+      });
+      document.querySelector('#filter-status').textContent = selected;
+    });
+  </script>
+</body>
+</html>
